@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Double Take</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --plate: #17191d; --panel: #202328; --panel2: #2a2e35; --well: #121417; --edge: #2f333a; --line: #2a2e34;
+      --text: #ecebe6; --dim: #868b94; --silk: #b9bdc5; --wave: #3a4049;
+      --acc: #ff86c8; --acc2: #ff86c8; --ink: #1f0612; --ok: #7fd9a4; --bad: #ff8a80; color-scheme: dark;
+      --v2: #ffa94d; --v3: #6cc7ff; --v4: #c08bff;
+    }
+    [data-theme="grey"] {
+      --plate: #4a4e55; --panel: #555a62; --panel2: #5d626a; --well: #41454b; --edge: #6a6f78; --line: #60656d;
+      --text: #f4f3ef; --dim: #c4c7cc; --silk: #dfe1e5; --wave: #6d737c; --ok: #a3ecc0; --bad: #ffb3a8;
+    }
+    [data-color="yellow"] { --acc: #ffd23f; --acc2: #ffd23f; --ink: #1f1600; --v2: #ff86c8; }
+    [data-color="orange"] { --acc: #ffa94d; --acc2: #ffa94d; --ink: #1f0c00; --v2: #ff86c8; }
+    [data-color="red"]    { --acc: #ff6b6b; --acc2: #ff6b6b; --ink: #1f0508; }
+    [data-color="green"]  { --acc: #2ee6a6; --acc2: #2ee6a6; --ink: #0b1a10; }
+    [data-color="blue"]   { --acc: #4cc3ff; --acc2: #4cc3ff; --ink: #06131f; --v3: #2ee6a6; }
+    [data-color="pink"]   { --acc: #ff86c8; --acc2: #ff86c8; --ink: #1f0612; }
+    [data-color="purple"] { --acc: #c08bff; --acc2: #c08bff; --ink: #12081f; --v4: #ff86c8; }
+    [data-theme="grey"][data-color="yellow"] { --acc: #ffdc66; --acc2: #ffdc66; }
+    [data-theme="grey"][data-color="orange"] { --acc: #ffbd73; --acc2: #ffbd73; }
+    [data-theme="grey"][data-color="red"]    { --acc: #ff8f8f; --acc2: #ff8f8f; }
+    [data-theme="grey"][data-color="green"]  { --acc: #5ff0bd; --acc2: #5ff0bd; }
+    [data-theme="grey"][data-color="blue"]   { --acc: #7fd4ff; --acc2: #7fd4ff; }
+    [data-theme="grey"][data-color="pink"]   { --acc: #ffa6d6; --acc2: #ffa6d6; }
+    [data-theme="grey"][data-color="purple"] { --acc: #d4adff; --acc2: #d4adff; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { background: var(--plate); color: var(--text); font: 12.5px/1.3 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; user-select: none; -webkit-font-smoothing: antialiased; overflow: hidden; }
+    button, select, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+    svg { display: block; }
+    select { background: var(--well); border: 1px solid var(--edge); border-radius: 8px; padding: 3px 7px; font-weight: 700; font-size: 12px; }
+    .lbl { color: var(--dim); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .grow { flex: 1; min-width: 0; }
+    .row { display: flex; align-items: center; gap: 8px; flex: none; min-width: 0; }
+
+    h1 { margin: 0 2px 0 0; font-size: 15px; white-space: nowrap; display: flex; align-items: baseline; gap: 5px; }
+    h1 small { color: var(--dim); font-size: 10.5px; font-weight: 600; cursor: default; }
+    .beta { font-size: 9px; font-weight: 900; background: #ffc34d; color: #141619; border-radius: 4px; padding: 1px 5px; cursor: help; flex: none; }
+    .pill { display: flex; align-items: center; gap: 6px; min-width: 0; background: var(--panel); border: 1px solid var(--edge); border-radius: 999px; padding: 3px 12px; white-space: nowrap; overflow: hidden; }
+    .pill b { font-weight: 800; overflow: hidden; text-overflow: ellipsis; }
+    .pill span { color: var(--dim); overflow: hidden; text-overflow: ellipsis; }
+    #help { display: flex; align-items: center; gap: 6px; height: 28px; border: 1px solid var(--edge); background: var(--well); border-radius: 9px; padding: 0 10px 0 6px; font-weight: 800; font-size: 12px; color: var(--silk); flex: none; }
+    #help b { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--edge); color: var(--text); font-size: 10.5px; }
+    .colors { position: relative; flex: none; }
+    #colorBtn { width: 30px; height: 28px; border-radius: 9px; border: 1px solid var(--edge); background: var(--well); display: grid; place-items: center; padding: 0; }
+    #colorBtn i, .sw { width: 14px; height: 14px; border-radius: 50%; background: var(--acc); display: block; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+    #colorBtn.open { border-color: var(--acc); }
+    .menu { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: 150px; padding: 5px; background: var(--panel2); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.45); display: flex; flex-direction: column; }
+    .menu[hidden] { display: none; }
+    .menu button { display: flex; align-items: center; gap: 9px; border: 0; background: none; padding: 5px 8px; border-radius: 7px; font-weight: 700; font-size: 12px; text-align: left; }
+    .menu button:hover { background: var(--well); }
+    .menu button span { flex: 1; }
+    .menu button svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+    .menu button.on svg { visibility: visible; }
+    .theme { display: flex; background: var(--well); border: 1px solid var(--edge); border-radius: 9px; padding: 2px; flex: none; }
+    .theme button { width: 26px; height: 22px; border: 0; border-radius: 7px; background: none; display: grid; place-items: center; padding: 0; color: var(--dim); }
+    .theme button.on { background: var(--panel2); color: var(--text); }
+    .theme svg { width: 12px; height: 12px; }
+
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .ctrls { display: grid; grid-template-columns: minmax(0, 1.15fr) auto repeat(5, minmax(0, 1fr)); gap: 10px 14px; align-items: end; flex: none; }
+    .ctl { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .ctl .top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .ctl output { font-weight: 800; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ctl input[type=range] { width: 100%; accent-color: var(--acc); margin: 0; }
+    #preset { width: 100%; min-width: 0; }
+    .seg { display: inline-flex; background: var(--well); border: 1px solid var(--edge); border-radius: 8px; padding: 2px; }
+    .seg button { flex: 1; border: 0; background: none; border-radius: 6px; padding: 3px 7px; font-size: 12px; font-weight: 800; color: var(--dim); }
+    .seg button.on { background: var(--panel2); color: var(--text); }
+    .dual { position: relative; height: 18px; }
+    .dual input { position: absolute; inset: 0; width: 100%; pointer-events: none; background: none; -webkit-appearance: none; appearance: none; }
+    .dual input::-webkit-slider-thumb { pointer-events: auto; -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--acc); border: 2px solid var(--plate); cursor: pointer; }
+    .dual .rail { position: absolute; left: 0; right: 0; top: 7px; height: 4px; border-radius: 2px; background: var(--well); }
+    .dual .fill { position: absolute; top: 7px; height: 4px; border-radius: 2px; background: var(--acc); }
+
+    .graph { flex: 1 1 0; min-height: 0; }
+    .graph .head { display: flex; align-items: center; gap: 12px; }
+    .lg { display: flex; gap: 12px; flex-wrap: wrap; }
+    .lg span { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; color: var(--silk); white-space: nowrap; }
+    .lg i { width: 14px; height: 3px; border-radius: 2px; display: block; }
+    .plots { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+    .plot { position: relative; flex: 1 1 0; min-height: 60px; background: var(--well); border-radius: 8px; overflow: hidden; }
+    .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .plot .axis { position: absolute; left: 8px; top: 5px; font-size: 10.5px; font-weight: 800; color: var(--dim); z-index: 1; }
+    .plot .tick { position: absolute; right: 8px; font-size: 9.5px; font-weight: 700; color: var(--dim); z-index: 1; font-variant-numeric: tabular-nums; }
+    .wavef { fill: var(--wave); }
+    .grid line { stroke: var(--edge); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .cv { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+    #playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); opacity: .7; left: 0; display: none; z-index: 2; }
+    .empty { flex: 1; display: grid; place-items: center; color: var(--dim); font-weight: 700; text-align: center; padding: 20px; background: var(--panel); border-radius: 10px; line-height: 1.5; }
+    .empty[hidden], .card[hidden] { display: none; }
+
+    .btn { background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 6px 11px; font-weight: 800; font-size: 12px; white-space: nowrap; flex: none; }
+    .btn:hover:not(:disabled) { border-color: var(--silk); }
+    .btn:disabled { opacity: .4; cursor: default; }
+    .btn.main { border: 0; background: var(--acc); color: var(--ink); font-weight: 900; padding: 7px 16px; }
+    #listen { display: inline-flex; align-items: center; gap: 6px; } #listen svg { width: 11px; height: 11px; }
+    #listen.on { border-color: var(--acc); color: var(--acc); }
+    #again { display: inline-flex; align-items: center; gap: 6px; } #again svg { width: 13px; height: 13px; }
+    .status { color: var(--dim); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .status.ok { color: var(--ok); } .status.bad { color: var(--bad); }
+    .foot { display: flex; justify-content: space-between; gap: 12px; color: var(--dim); font-size: 11.5px; flex: none; }
+    .foot span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #safe { color: var(--ok); flex: none; }
+    .toast { position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); z-index: 60; background: var(--panel2); color: var(--text); border: 1px solid var(--acc); border-radius: 10px; padding: 9px 16px; font-weight: 800; box-shadow: 0 10px 30px rgba(0,0,0,.45); max-width: 90%; text-align: center; }
+    .toast[hidden] { display: none; }
+    @media (max-width: 860px) { #help span { display: none; } #help { padding: 0 6px; } .foot #tip { display: none; } .ctrls { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <h1>Double Take <small id="ver"></small></h1><span class="beta" id="beta">BETA</span>
+    <div class="pill grow" id="pill"><b id="takeName"></b><span id="takeInfo"></span></div>
+    <button id="help"></button>
+    <div class="colors"><button id="colorBtn" aria-haspopup="true"><i></i></button><div class="menu" id="colorMenu" hidden></div></div>
+    <div class="theme">
+      <button data-t="dark" id="tDark"><svg viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg></button>
+      <button data-t="grey" id="tGrey"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg></button>
+    </div>
+    <select id="lang"></select>
+  </div>
+
+  <div class="card ctrls" id="ctrls">
+    <div class="ctl"><div class="top"><span class="lbl" id="presetLabel"></span></div><select id="preset"></select></div>
+    <div class="ctl"><div class="top"><span class="lbl" id="nLabel"></span></div><span class="seg" id="count"></span></div>
+    <div class="ctl" id="timeCtl"><div class="top"><span class="lbl" id="timeLabel"></span><output id="timeOut"></output></div>
+      <input type="range" id="spread" min="1" max="30" step="1"></div>
+    <div class="ctl"><div class="top"><span class="lbl" id="tuneLabel"></span><output id="tuneOut"></output></div><input type="range" id="tune" min="0" max="20" step="1"></div>
+    <div class="ctl"><div class="top"><span class="lbl" id="speedLabel"></span><output id="speedOut"></output></div><input type="range" id="speed" min="0" max="100" step="5"></div>
+    <div class="ctl"><div class="top"><span class="lbl" id="widthLabel"></span><output id="widthOut"></output></div><input type="range" id="width" min="0" max="100" step="5"></div>
+    <div class="ctl"><div class="top"><span class="lbl" id="levelLabel"></span><output id="levelOut"></output></div><input type="range" id="level" min="-18" max="0" step="1"></div>
+  </div>
+
+  <div class="empty" id="empty" hidden></div>
+
+  <div class="card graph" id="graph">
+    <div class="head"><span class="lbl" id="graphTitle"></span><span class="lg" id="legend"></span><span class="grow"></span>
+      <button class="btn" id="again"></button></div>
+    <div class="plots" id="plots">
+      <div class="plot" id="plotT"><span class="axis" id="axisT"></span><span class="tick" id="tTop" style="top:4px"></span><span class="tick" id="tBot" style="bottom:4px"></span><svg viewBox="0 0 1000 100" preserveAspectRatio="none" id="svgT"></svg><div id="playhead"></div></div>
+      <div class="plot" id="plotP"><span class="axis" id="axisP"></span><span class="tick" id="pTop" style="top:4px"></span><span class="tick" id="pBot" style="bottom:4px"></span><svg viewBox="0 0 1000 100" preserveAspectRatio="none" id="svgP"></svg></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <button class="btn" id="listen"></button>
+    <span class="status grow" id="status" role="status"></span>
+    <button class="btn" id="undo"></button>
+    <button class="btn main" id="apply"></button>
+  </div>
+  <div class="foot"><span id="tip"></span><span id="safe"></span></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="vendor/luna.global.js"></script>
+  <script src="closeout.js"></script>
+  <script src="copy.js"></script>
+  <script src="winfit.js"></script>
+  <script src="tour.js"></script>
+  <script src="i18n.js"></script>
+  <script src="dsp.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
