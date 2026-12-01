@@ -5,7 +5,7 @@
 
 (() => {
   const $ = (id) => document.getElementById(id);
-  const VERSION = '0.1.0';
+  const VERSION = '0.1.1';
   const KEY = 'com.fedetrillo.doubletake.';
   const ADD_ON_ID = 'com.fedetrillo.doubletake';
   const D = window.DoublerDSP;

@@ -3,7 +3,7 @@
   "id": "com.fedetrillo.doubletake",
   "title": "Double Take",
   "name": "Double Take",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "manufacturer": "Fede Trillo",
   "contact": "fedetrillo@gmail.com",
   "description": "Double any take, vocal or instrument, with natural doubles (beta). Each double runs a few milliseconds ahead of or behind the original (±10 ms by default) and drifts a few cents out of tune, slowly and at random, at the speed you choose, like another performance. Presets for lead vocal, backing vocals, classic ADT, rhythm and lead guitar, and keys. 1 to 4 doubles with width and level, listen in a loop, and Double Take makes one track per double, panned and lined up with the original. Your original track is never touched. Alt-click the version number to send us a report.",
